@@ -63,11 +63,18 @@ p{margin:0 0 16px}a{color:var(--rose)}
 
 <style>
 .pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:40px}
-.pain{background:var(--card);border-radius:22px;padding:26px 28px;font-size:17px}
+.pain{background:var(--card);border-radius:22px;padding:26px 28px;font-size:17px;border-bottom:0}
+.pains{align-items:start}
+.pain summary{display:block;font:inherit;color:var(--ink);padding:0;min-height:0;cursor:pointer}
+.pain summary::after{content:none}
+.pain .more{display:block;margin-top:10px;font-size:14px;font-weight:500;color:var(--rose)}
+.pain .more::after{content:" +"}.pain[open] .more::after{content:" –"}
+.pain p{margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-size:16px;font-style:italic}
 .quote{font-family:'Lora',serif;font-style:italic;font-size:clamp(20px,2.2vw,26px);line-height:1.45;color:var(--head);max-width:780px;margin:48px 0 0}
 </style>
 <section class="band" style="background:var(--soft)"><div class="wrap">
 <h2>Kas mõni neist kõlab tuttavalt?</h2>
+<p class="small" style="margin:-8px 0 0">Vajuta kaardile, et näha näidet.</p>
 <div class="pains" id="pains"></div>
 <p class="quote">Sinuga ei ole midagi valesti. Toit on lihtsalt saanud viisiks, kuidas sa tunnetega toime tuled, ja seda saab muuta.</p>
 </div></section>
@@ -294,12 +301,12 @@ details p{padding-bottom:20px;margin:0}
 
 <script>
 {
-const pains=['Päeval läheb kõik hästi, aga õhtul kaob kontroll.','Sööd ka siis, kui tegelikult kõht tühi ei ole.','Pärast söömist tuleb süütunne ja lubadus „homme olen tublim“.','Tead täpselt, mida peaksid sööma, aga see ei aita.','Mõtted toidust ja kehast võtavad liiga palju ruumi.','Oled proovinud nii mitut dieeti, et oled juba väsinud.'];
+const pains=[['Päeval läheb kõik hästi, aga õhtul kaob kontroll.','Hommikul jogurt, lõunaks salat, kõik „õigesti“. Kell üheksa õhtul seisad külmkapi ees ja sööd järjest, kuigi kõht pole tühi. Järgmisel päeval alustad jälle „puhtalt lehelt“.'],['Sööd ka siis, kui tegelikult kõht tühi ei ole.','Pärast rasket päeva lähed automaatselt kommikarbi juurde. Või sööd lapse taldrikult ülejäägid ära lihtsalt sellepärast, et need on seal.'],['Pärast söömist tuleb süütunne ja lubadus „homme olen tublim“.','Sõid sünnipäeval kaks tükki kooki ja terve ülejäänud õhtu mõtled, et rikkusid kõik ära. Homme jätad hommikusöögi vahele, et „tasa teha“.'],['Tead täpselt, mida peaksid sööma, aga see ei aita.','Taldrikureegel ja valgud on sul peas. Ometi, kui päev on raske, ei aita ükski teadmine ja käsi läheb ikka krõpsupaki järele.'],['Mõtted toidust ja kehast võtavad liiga palju ruumi.','Juba hommikul planeerid, mida täna tohib süüa. Peeglist möödudes vaatad kõigepealt kõhtu. Restoranis valid toitu numbrite, mitte isu järgi.'],['Oled proovinud nii mitut dieeti, et oled juba väsinud.','Keto, paast, kalorite lugemine, „puhas toitumine“. Iga kord algab hästi, aga paari nädala pärast oled tagasi algpunktis ja veel rohkem pettunud.']];
 const steps=[['Vali sobiv variant','Ühekordne sessioon, kui soovid kindla teema läbi rääkida, või Standard- või Premium-pakett järjepidevaks toeks.'],['Esimene sessioon','Kaardistame su mustrid, päästikud ja selle, kuhu tahad jõuda. Saad kaasa esimesed sammud.'],['Regulaarsed sessioonid','Personaalsed 1:1 videokõned, kus töötame samm-sammult sinu päris eluga.'],['Tugi vahepeal','Saad mulle sessioonide vahel kirjutada, kui tekib küsimus või raske hetk.']];
 const plans={one:['60 min 1:1 videosessioon','Toitumise ABC ja taldrikureegel','Kaardistame ühe kindla teema või olukorra','Saad kaasa konkreetsed sammud','Uue aja broneerid siis, kui vajad'],std:['6 × 60 min sessiooni, iga 2 nädala tagant','Toitumise ABC ja taldrikureegel','Tugi sõnumite teel tööpäeviti','Personaalsed harjutused ja töölehed','Kokkuvõte ja edasine plaan lõpus'],pre:['12 × 60 min sessiooni, iga nädal','Toitumise ABC ja taldrikureegel','Sõnumitele vastan samal tööpäeval','Personaalsed harjutused ja töölehed','Vahekokkuvõte iga kuu lõpus','Järelsessioon kuu aega pärast lõppu']};
 const faq=[['Kas ma pean kaalust alla võtma tahtma?','Ei. Fookus on sinu suhtel toiduga. Paljudel muutub sellega ka keha, aga see ei ole eesmärk omaette.'],['Kas ma pean kaloreid lugema või toidupäevikut pidama?','Ei. Me ei tööta keeldude ega numbritega, vaid teadlikkuse ja tähelepanuga.'],['Kuidas sessioonid toimuvad?','Videokõnena, eesti keeles. Saad osaleda kodust või kus iganes sa ka ei viibiks.'],['Mis vahe on sellel ja grupiprogrammil?','Mentorlus on täielikult sinu järgi kohandatud: tempo, teemad ja tööriistad valime koos.'],['Kas ma pean kohe pikemaks ajaks otsustama?','Ei. Võid tulla ühekordsele sessioonile ja broneerida järgmise siis, kui vajad. Paketid on neile, kes soovivad kolm kuud järjepidevat tuge.'],['Mis vahe on Standardil ja Premiumil?','Premiumis kohtume iga nädal, mitte iga kahe nädala tagant, vastan sõnumitele samal tööpäeval ja saad lisaks järelsessiooni kuu aega pärast paketi lõppu.'],['Kas saan tasuda osamaksetena?','Jah, pakette saab tasuda kolmes osas. Iga osa tasutakse enne järgmise kuu sessioonide algust.']];
 const tick='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-document.getElementById('pains').innerHTML=pains.map(p=>`<div class="pain">${p}</div>`).join('');
+document.getElementById('pains').innerHTML=pains.map(p=>`<details class="pain"><summary>${p[0]}<span class="more">Näide</span></summary><p>${p[1]}</p></details>`).join('');
 document.getElementById('steps').innerHTML=steps.map((s,i)=>`<li><span class="num">${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
 for(const u of document.querySelectorAll('[data-l]'))u.innerHTML=plans[u.dataset.l].map(t=>`<li>${tick}<span>${t}</span></li>`).join('');
 const tr=document.getElementById('track'),sl=tr.querySelectorAll('.slide'),ct=document.getElementById('count');
